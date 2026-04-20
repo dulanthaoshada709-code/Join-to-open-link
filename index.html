@@ -314,10 +314,27 @@
         
         // Function to handle second button click
         function handleSecondButtonClick() {
-            if (isUnlocked) {
-                // Celebration effect
-                messageDisplay.innerHTML = 'go to site! 🎊✨';
-                messageDisplay.style.color = '#ff00ff';
+    if (isUnlocked) {
+        // 🌐 මෙහි ඔබට අවශ්‍ය වෙබ් ලිපිනය ඇතුළත් කරන්න
+        window.open('https://sydrox-4b-movie-request-new.vercel.app/index.html', '_blank');
+        
+        // පහත අනෙකුත් කේත එලෙසම තබාගන්න
+        messageDisplay.innerHTML = '✨🎊 සාර්ථකයි! බොත්තම අගුළු හැර ඇත! 🎊✨';
+        messageDisplay.style.color = '#ff00ff';
+        
+        const container = document.querySelector('.container');
+        container.style.animation = 'none';
+        container.offsetHeight;
+        container.style.animation = 'pulse 1s infinite';
+        
+        secondaryBtn.textContent = '🎉 CLICKED! 🎉';
+        
+        setTimeout(() => {
+            secondaryBtn.textContent = 'UNLOCKED ✓';
+            container.style.animation = 'pulse 3s infinite';
+        }, 2000);
+    }
+        }
                 
                 // Add celebration animation to container
                 const container = document.querySelector('.container');
