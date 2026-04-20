@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neon Buttons - ලස්සන බොත්තම්</title>
+    <title>✨ Neon Buttons | Unlock Sequence ✨</title>
     <style>
         * {
             margin: 0;
@@ -13,315 +13,389 @@
 
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            background: radial-gradient(circle at 30% 30%, #0b0b1a, #010105);
             display: flex;
             justify-content: center;
             align-items: center;
             font-family: 'Segoe UI', 'Arial', sans-serif;
+            padding: 20px;
         }
 
-        .container {
-            background: rgba(10, 10, 20, 0.8);
-            backdrop-filter: blur(10px);
-            padding: 50px 40px;
-            border-radius: 30px;
+        .glass-panel {
+            background: rgba(10, 10, 25, 0.65);
+            backdrop-filter: blur(15px);
+            padding: 45px 35px;
+            border-radius: 48px;
             box-shadow: 
-                0 0 30px rgba(0, 255, 255, 0.3),
-                0 0 60px rgba(255, 0, 255, 0.2),
-                inset 0 0 20px rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+                0 0 40px #00ffff66,
+                0 0 80px #ff00ff55,
+                0 0 120px #0066ff33,
+                inset 0 0 20px #ffffff0d;
+            border: 1.5px solid #00ffff99;
             text-align: center;
+            max-width: 520px;
+            width: 100%;
+            transition: box-shadow 0.3s;
+            animation: floatGlow 5s infinite alternate;
+        }
+
+        @keyframes floatGlow {
+            0% {
+                box-shadow: 0 0 30px #00ffff, 0 0 60px #ff00ff55, inset 0 0 10px #fff2;
+                border-color: #0ff;
+            }
+            100% {
+                box-shadow: 0 0 50px #ff44ff, 0 0 90px #00ffff88, inset 0 0 20px #fff4;
+                border-color: #f0f;
+            }
         }
 
         h1 {
             color: #fff;
-            margin-bottom: 40px;
-            font-size: 2rem;
+            margin-bottom: 30px;
+            font-size: 2.4rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 5px;
             text-shadow: 
-                0 0 10px #0ff,
-                0 0 20px #0ff,
-                0 0 40px #f0f;
-            letter-spacing: 2px;
-            font-weight: 300;
+                0 0 15px cyan,
+                0 0 35px magenta,
+                0 0 60px blue;
+            word-break: break-word;
         }
 
-        .button-wrapper {
+        .button-stack {
             display: flex;
             flex-direction: column;
-            gap: 30px;
+            gap: 28px;
             align-items: center;
         }
 
-        /* Neon Button Styles */
+        /* Neon button core */
         .neon-btn {
             position: relative;
-            padding: 18px 50px;
-            font-size: 1.5rem;
-            font-weight: bold;
+            padding: 18px 40px;
+            font-size: 1.7rem;
+            font-weight: 700;
             border: none;
-            border-radius: 50px;
+            border-radius: 60px;
             cursor: pointer;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            transition: all 0.3s ease;
-            min-width: 250px;
+            letter-spacing: 4px;
+            transition: all 0.2s ease;
+            min-width: 260px;
             background: transparent;
             color: white;
-            box-shadow: 0 0 20px currentColor;
+            border: 3px solid;
+            box-shadow: 0 0 25px currentColor;
+            text-shadow: 0 0 15px currentColor;
+            backdrop-filter: blur(8px);
         }
 
-        .neon-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 50px;
-            padding: 2px;
-            background: currentColor;
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0.6;
-        }
-
-        /* First Button - Cyan to Blue Gradient */
-        .btn-primary {
-            background: linear-gradient(45deg, #00ffff, #0088ff);
-            color: #fff;
-            --neon-color: #00ffff;
-            border: 2px solid #00ffff;
+        /* First button – Group link (Cyan/Blue) */
+        .btn-group {
+            background: linear-gradient(145deg, #00c6ff, #0072ff);
+            border-color: #00f7ff;
             box-shadow: 
-                0 0 20px #00ffff,
-                0 0 40px #0088ff,
-                inset 0 0 20px rgba(0, 255, 255, 0.3);
-            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 
-                0 0 30px #00ffff,
+                0 0 30px #0ff,
                 0 0 60px #0088ff,
-                0 0 90px #00ffff,
-                inset 0 0 30px rgba(0, 255, 255, 0.5);
-            background: linear-gradient(45deg, #00ffff, #0099ff);
+                inset 0 0 15px #b0ffff;
+            color: #ffffff;
+            text-shadow: 0 0 15px #aaffff;
         }
 
-        .btn-primary:active {
+        .btn-group:hover:not(:disabled) {
+            transform: scale(1.06);
+            box-shadow: 
+                0 0 45px #0ff,
+                0 0 90px #00aaff,
+                0 0 130px #00ffff,
+                inset 0 0 20px #e0ffff;
+            background: linear-gradient(145deg, #00ddff, #0088ff);
+        }
+
+        .btn-group:active:not(:disabled) {
             transform: scale(0.98);
         }
 
-        /* Second Button - Purple to Pink Gradient */
-        .btn-secondary {
-            background: linear-gradient(45deg, #6600ff, #ff00ff);
-            color: #fff;
-            --neon-color: #ff00ff;
-            border: 2px solid #ff00ff;
-            box-shadow: 
-                0 0 20px #ff00ff,
-                0 0 40px #6600ff,
-                inset 0 0 20px rgba(255, 0, 255, 0.3);
-            text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
-            opacity: 0.5;
+        .btn-group:disabled {
+            opacity: 0.6;
             cursor: not-allowed;
-            transition: all 0.3s ease;
+            box-shadow: 0 0 15px #0ff;
+            transform: none;
         }
 
-        .btn-secondary.enabled {
+        /* Second button – Website (Purple/Pink) locked state */
+        .btn-site {
+            background: linear-gradient(145deg, #8a2be2, #ff00c8);
+            border-color: #ff55ff;
+            box-shadow: 
+                0 0 25px #f0f,
+                0 0 55px #aa00ff,
+                inset 0 0 15px #ffccff;
+            color: white;
+            text-shadow: 0 0 15px #ffaaff;
+            opacity: 0.45;
+            cursor: not-allowed;
+            transition: opacity 0.25s, box-shadow 0.3s, transform 0.2s;
+        }
+
+        .btn-site.enabled {
             opacity: 1;
             cursor: pointer;
         }
 
-        .btn-secondary.enabled:hover {
-            transform: scale(1.05);
+        .btn-site.enabled:hover {
+            transform: scale(1.06);
             box-shadow: 
-                0 0 30px #ff00ff,
-                0 0 60px #6600ff,
-                0 0 90px #ff00ff,
-                inset 0 0 30px rgba(255, 0, 255, 0.5);
-            background: linear-gradient(45deg, #7700ff, #ff11ff);
+                0 0 45px #ff66ff,
+                0 0 90px #cc00ff,
+                0 0 140px #ff33ff,
+                inset 0 0 25px #ffe6ff;
+            background: linear-gradient(145deg, #9d2beb, #ff33d4);
         }
 
-        .btn-secondary.enabled:active {
+        .btn-site.enabled:active {
             transform: scale(0.98);
         }
 
-        /* Timer Display */
-        .timer-container {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        /* Timer section */
+        .timer-box {
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 1px dashed #00ffffb3;
         }
 
-        .timer-display {
-            color: #00ffff;
-            font-size: 1.2rem;
-            text-shadow: 
-                0 0 10px #0ff,
-                0 0 20px #0ff;
+        .timer-text {
+            color: #b7f0ff;
+            font-size: 1.25rem;
+            text-shadow: 0 0 8px cyan;
             letter-spacing: 2px;
         }
 
-        .timer-number {
-            font-size: 2rem;
-            font-weight: bold;
-            margin-left: 10px;
-            color: #ff00ff;
+        .timer-digits {
+            font-size: 3.2rem;
+            font-weight: 900;
+            margin-left: 15px;
+            color: #ffb0ff;
             text-shadow: 
-                0 0 15px #f0f,
-                0 0 30px #f0f;
+                0 0 25px #f0f,
+                0 0 50px #ff00aa;
+            display: inline-block;
+            min-width: 70px;
         }
 
-        /* Glowing effect for container */
-        .glow-pulse {
-            animation: pulse 3s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                box-shadow: 
-                    0 0 30px rgba(0, 255, 255, 0.3),
-                    0 0 60px rgba(255, 0, 255, 0.2),
-                    inset 0 0 20px rgba(255, 255, 255, 0.05);
-            }
-            50% {
-                box-shadow: 
-                    0 0 40px rgba(0, 255, 255, 0.5),
-                    0 0 80px rgba(255, 0, 255, 0.3),
-                    inset 0 0 30px rgba(255, 255, 255, 0.1);
-            }
-        }
-
-        /* Message styles */
-        .message {
-            color: #00ffff;
-            margin-top: 15px;
-            font-size: 1rem;
-            opacity: 0.8;
+        .status-message {
+            margin-top: 20px;
+            min-height: 40px;
+            font-size: 1.2rem;
+            color: #b0f0ff;
             text-shadow: 0 0 8px #0ff;
-            min-height: 24px;
+            font-weight: 500;
         }
 
-        /* Responsive Design */
+        .url-indicator {
+            margin-top: 18px;
+            font-size: 0.9rem;
+            background: #0f0f2080;
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid #ff66ff80;
+            color: #d0d0ff;
+            word-break: break-all;
+        }
+
+        .url-indicator span {
+            color: #a0e0ff;
+        }
+
+        .footer-note {
+            margin-top: 22px;
+            color: #7f9fbf;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
         @media (max-width: 480px) {
-            .container {
-                padding: 30px 20px;
-                margin: 20px;
-            }
-            
-            h1 {
-                font-size: 1.5rem;
-            }
-            
-            .neon-btn {
-                padding: 15px 30px;
-                font-size: 1.2rem;
-                min-width: 200px;
-            }
+            .glass-panel { padding: 30px 18px; }
+            h1 { font-size: 1.8rem; }
+            .neon-btn { font-size: 1.3rem; padding: 15px 20px; min-width: 220px; }
+            .timer-digits { font-size: 2.4rem; }
         }
     </style>
 </head>
 <body>
-    <div class="container glow-pulse">
-        <h1>✨ JOIN TO GROUP ✨</h1>
+    <div class="glass-panel">
+        <h1>⚡ NEON LOCK ⚡</h1>
         
-        <div class="button-wrapper">
-            <button class="neon-btn btn-primary" id="primaryBtn">
-                CLICK ME
+        <div class="button-stack">
+            <!-- First button: Opens WhatsApp Group -->
+            <button class="neon-btn btn-group" id="primaryBtn">
+                📱 JOIN GROUP
             </button>
             
-            <button class="neon-btn btn-secondary" id="secondaryBtn" disabled>
-                UNLOCK
+            <!-- Second button: Opens Website (locked until timer finishes) -->
+            <button class="neon-btn btn-site" id="secondaryBtn" disabled>
+                🔒 WEBSITE
             </button>
         </div>
         
-        <div class="timer-container">
-            <div class="timer-display">
-                wait:
-                <span class="timer-number" id="timerDisplay">5</span>
+        <div class="timer-box">
+            <div class="timer-text">
+                ⏳ UNLOCK IN
+                <span class="timer-digits" id="timerDisplay">5</span>
             </div>
         </div>
         
-        <div class="message" id="messageDisplay"></div>
+        <div class="status-message" id="messageDisplay">
+            ✨ Click the first button ✨
+        </div>
+        
+        <!-- Visible hint of the links (non-clickable preview) -->
+        <div class="url-indicator">
+            <span>🌍 Group:</span> chat.whatsapp.com/...<br>
+            <span>🌐 Site:</span> sydrox-4b-movie-request...
+        </div>
+        
+        <div class="footer-note">
+            ⚡ NEON UNLOCK SEQUENCE ⚡
+        </div>
     </div>
 
     <script>
-        const primaryBtn = document.getElementById('primaryBtn');
-        const secondaryBtn = document.getElementById('secondaryBtn');
-        const timerDisplay = document.getElementById('timerDisplay');
-        const messageDisplay = document.getElementById('messageDisplay');
-        
-        let countdown = 5;
-        let timerInterval = null;
-        let isUnlocked = false;
-        
-        // Function to handle first button click
-        primaryBtn.addEventListener('click', function() {
-            // Open WhatsApp in new tab
-            window.open('https://www.whatsapp.com', '_blank');
+        (function() {
+            "use strict";
+
+            // ========== CONFIGURABLE LINKS ==========
+            // FIRST BUTTON URL – WhatsApp group link (as requested)
+            const FIRST_BUTTON_URL = 'https://chat.whatsapp.com/DolQa60Kxow31ouFmkKAP5?mode=gi_t';
             
-            // Show message
-            messageDisplay.textContent = '✓ join to group!';
-            messageDisplay.style.color = '#00ffff';
-            
-            // Disable primary button to prevent multiple clicks
-            primaryBtn.disabled = true;
-            primaryBtn.style.opacity = '0.7';
-            primaryBtn.style.cursor = 'not-allowed';
-            primaryBtn.textContent = 'OPENED ✓';
-            
-            // Start countdown timer
-            startCountdown();
-        });
-        
-        // Function to start the countdown
-        function startCountdown() {
-            timerDisplay.textContent = countdown;
-            messageDisplay.textContent = '✓ join to group!';
-            
-            timerInterval = setInterval(() => {
-                countdown--;
-                timerDisplay.textContent = countdown;
-                
-                // Update message with countdown
-                if (countdown > 0) {
-                    messageDisplay.innerHTML = `⏳ wait ${countdown} .`;
-                }
-                
-                // When countdown reaches 0
-                if (countdown <= 0) {
+            // SECOND BUTTON URL – website link (opens after unlock)
+            const SECOND_BUTTON_URL = 'https://sydrox-4b-movie-request-new.vercel.app/index.html';
+            // ========================================
+
+            // DOM elements
+            const primaryBtn = document.getElementById('primaryBtn');
+            const secondaryBtn = document.getElementById('secondaryBtn');
+            const timerDisplay = document.getElementById('timerDisplay');
+            const messageEl = document.getElementById('messageDisplay');
+
+            // State
+            let countdown = 5;
+            let timerInterval = null;
+            let isUnlocked = false;
+            let firstClickDone = false;
+
+            // Helper: stop timer
+            function stopTimer() {
+                if (timerInterval) {
                     clearInterval(timerInterval);
-                    timerDisplay.textContent = '0';
-                    unlockSecondaryButton();
+                    timerInterval = null;
                 }
-            }, 1000);
-        }
-        
-        // Function to unlock the second button
-        function unlockSecondaryButton() {
-            isUnlocked = true;
-            secondaryBtn.disabled = false;
-            secondaryBtn.classList.add('enabled');
-            secondaryBtn.textContent = 'UNLOCKED ✓';
-            messageDisplay.innerHTML = '🎉 open site! 🎉';
-            messageDisplay.style.color = '#ff00ff';
-            
-            // Add click event to second button
-            secondaryBtn.addEventListener('click', handleSecondButtonClick);
-        }
-        
-        // Function to handle second button click
-        function handleSecondButtonClick() {
-    if (isUnlocked) {
-        // 🌐 මෙහි ඔබට අවශ්‍ය වෙබ් ලිපිනය ඇතුළත් කරන්න
-        window.open('https://sydrox-4b-movie-request-new.vercel.app/index.html', '_blank');
-        
-        // පහත අනෙකුත් කේත එලෙසම තබාගන්න
-        messageDisplay.innerHTML = '✨🎊 සාර්ථකයි! බොත්තම අගුළු හැර ඇත! 🎊✨';
-        messageDisplay.style.color = '#ff00ff';
-        
+            }
+
+            // Countdown start
+            function startCountdown() {
+                countdown = 5;
+                timerDisplay.textContent = countdown;
+                messageEl.textContent = '⏱️ Unlocking in 5 seconds...';
+                
+                stopTimer();
+                timerInterval = setInterval(() => {
+                    countdown--;
+                    timerDisplay.textContent = countdown;
+                    
+                    if (countdown > 0) {
+                        messageEl.textContent = `⏳ Unlocking in ${countdown} second${countdown !== 1 ? 's' : ''}...`;
+                    }
+                    
+                    if (countdown <= 0) {
+                        stopTimer();
+                        timerDisplay.textContent = '0';
+                        unlockSecondButton();
+                    }
+                }, 1000);
+            }
+
+            // Enable second button
+            function unlockSecondButton() {
+                isUnlocked = true;
+                secondaryBtn.disabled = false;
+                secondaryBtn.classList.add('enabled');
+                secondaryBtn.textContent = '🌐 OPEN SITE';
+                messageEl.textContent = '🎉 Second button unlocked! Click to open website.';
+                messageEl.style.color = '#ffb3ff';
+            }
+
+            // First button click handler
+            function onPrimaryClick() {
+                if (firstClickDone) return;
+                firstClickDone = true;
+                
+                // Open WhatsApp group link in new tab
+                window.open(FIRST_BUTTON_URL, '_blank');
+                
+                // Disable first button
+                primaryBtn.disabled = true;
+                primaryBtn.textContent = '✔️ JOINED';
+                
+                messageEl.textContent = '📱 Group link opened. Timer started...';
+                messageEl.style.color = '#a0f0ff';
+                
+                // Start the 5-second unlock timer
+                startCountdown();
+            }
+
+            // Second button click handler
+            function onSecondaryClick() {
+                if (!isUnlocked) return;
+                
+                // Open website link
+                window.open(SECOND_BUTTON_URL, '_blank');
+                
+                // Visual feedback
+                messageEl.textContent = '✅ Website opened! Thank you!';
+                messageEl.style.color = '#a0ffa0';
+                secondaryBtn.textContent = '🚀 OPENED';
+                
+                // Animate panel
+                const panel = document.querySelector('.glass-panel');
+                panel.style.animation = 'none';
+                panel.offsetHeight;
+                panel.style.animation = 'floatGlow 2s infinite alternate';
+                
+                setTimeout(() => {
+                    secondaryBtn.textContent = '🌐 OPEN SITE';
+                    panel.style.animation = 'floatGlow 5s infinite alternate';
+                }, 1800);
+            }
+
+            // Attach listeners
+            primaryBtn.addEventListener('click', onPrimaryClick);
+            secondaryBtn.addEventListener('click', onSecondaryClick);
+
+            // Keyboard shortcuts (Enter for first, Space for second)
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !primaryBtn.disabled && document.activeElement === primaryBtn) {
+                    e.preventDefault();
+                    primaryBtn.click();
+                }
+                if (e.key === ' ' && !secondaryBtn.disabled && document.activeElement === secondaryBtn) {
+                    e.preventDefault();
+                    secondaryBtn.click();
+                }
+            });
+
+            // Set initial timer display
+            timerDisplay.textContent = countdown;
+
+            // Display a console greeting (optional)
+            console.log('%c✨ NEON BUTTONS — first click opens group, second opens site ✨', 
+                        'color: #0ff; font-size: 14px; text-shadow: 0 0 5px magenta;');
+        })();
+    </script>
+</body>
+</html>    
         const container = document.querySelector('.container');
         container.style.animation = 'none';
         container.offsetHeight;
